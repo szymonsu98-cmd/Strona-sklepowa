@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inteligentny Dom - Smart Home Norway</title>
+  <style>
+    :root { --primary: #0a2540; --secondary: #00d4b6; --text: #333; --light: #f8f9fa; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; color: var(--text); background-color: var(--light); }
+    header { background: var(--primary); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .hero { text-align: center; padding: 4rem 2rem; background: linear-gradient(135deg, #0a2540, #1a365d); color: white; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .b2b-section { background: #e2e8f0; padding: 2rem; border-radius: 8px; margin-top: 2rem; }
+    footer { text-align: center; padding: 2rem; font-size: 0.9rem; color: #666; }
+    .lang-select { background: transparent; color: white; border: 1px solid white; padding: 0.5rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Inteligentny Dom</h1>
+    <div>
+      <select class="lang-select" id="langSwitcher" onchange="switchLanguage(this.value)">
+        <option value="pl">PL</option>
+        <option value="en">EN</option>
+        <option value="no">NO</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h2 data-key="hero_title">Nowa jakość inteligentnego domu w Norwegii</h2>
+    <p data-key="hero_subtitle">Kompleksowe systemy, własny magazyn, profesjonalny montaż i serwis.</p>
+    <p><strong>Otwarcie sklepu po Nowym Roku (Q1 2027)</strong></p>
+  </div>
+
+  <main class="container">
+    <div class="grid">
+      <div class="card">
+        <h3 data-key="card1_title">Ekosystem Homey Pro</h3>
+        <p data-key="card1_desc">Centrala łącząca wszystkie urządzenia w jeden prosty w obsłudze system.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="card2_title">Własny Magazyn</h3>
+        <p data-key="card2_desc">Szybka dostawa na terenie całej Norwegii bezpośrednio z naszego magazynu.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="card3_title">Montaż i Serwis</h3>
+        <p data-key="card3_desc">Oferujemy pełne wsparcie techniczne, profesjonalny montaż oraz serwis gwarancyjny i pogwarancyjny.</p>
+      </div>
+    </div>
+
+    <div class="b2b-section">
+      <h3 data-key="b2b_title">Dla Producentów i Partnerów B2B</h3>
+      <p data-key="b2b_desc">Budujemy silną pozycję dla flagowych marek smart home na rynku norweskim. Posiadamy własny zespół instalatorów, co gwarantuje prawidłowe wdrożenie i minimalizuje zwroty produktów.</p>
+      <p><strong>Org. nr:</strong> <span id="orgNumberDisplay">999 888 777 MVA</span></p>
+      <p><strong>Kontakt:</strong> <span id="emailDisplay">kontakt@inteligentnydom.no</span></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Inteligentny Dom AS. Wszelkie prawa zastrzeżone.</p>
+  </footer>
+
+  <script>
+    const translations = {
+      pl: {
+        hero_title: "Nowa jakość inteligentnego domu w Norwegii",
+        hero_subtitle: "Kompleksowe systemy, własny magazyn, profesjonalny montaż i serwis.",
+        card1_title: "Ekosystem Homey Pro",
+        card1_desc: "Centrala łącząca wszystkie urządzenia w jeden prosty w obsłudze system.",
+        card2_title: "Własny Magazyn",
+        card2_desc: "Szybka dostawa na terenie całej Norwegii bezpośrednio z naszego magazynu.",
+        card3_title: "Montaż i Serwis",
+        card3_desc: "Oferujemy pełne wsparcie techniczne, profesjonalny montaż oraz serwis gwarancyjny i pogwarancyjny.",
+        b2b_title: "Dla Producentów i Partnerów B2B",
+        b2b_desc: "Budujemy silną pozycję dla flagowych marek smart home na rynku norweskim. Posiadamy własny zespół instalatorów, co gwarantuje prawidłowe wdrożenie i minimalizuje zwroty produktów."
+      },
+      en: {
+        hero_title: "A New Standard for Smart Home in Norway",
+        hero_subtitle: "Complete ecosystems, local warehouse, professional installation and service.",
+        card1_title: "Homey Pro Ecosystem",
+        card1_desc: "The central hub connecting all your devices into one simple system.",
+        card2_title: "Local Warehouse",
+        card2_desc: "Fast delivery across Norway directly from our own stock.",
+        card3_title: "Installation & Service",
+        card3_desc: "We offer full technical support, professional installation, and after-sales service.",
+        b2b_title: "For Manufacturers and B2B Partners",
+        b2b_desc: "We build a strong presence for flagship smart home brands in the Norwegian market. We have our own team of installers, ensuring proper deployment and minimizing product returns."
+      },
+      no: {
+        hero_title: "En ny standard for smarthus i Norge",
+        hero_subtitle: "Komplette økosystemer, eget lager, profesjonell installasjon og service.",
+        card1_title: "Homey Pro Økosystem",
+        card1_desc: "Sentralenheten som kobler alle enhetene dine sammen i ett enkelt system.",
+        card2_title: "Eget Lager",
+        card2_desc: "Rask levering i hele Norge direkte fra vårt eget varelager.",
+        card3_title: "Installasjon og Service",
+        card3_desc: "Vi tilbyr full teknisk støtte, profesjonell installasjon og ettersalgsservice.",
+        b2b_title: "For Produsenter og B2B-partnere",
+        b2b_desc: "Vi bygger en sterk posisjon for ledende smarthusmerker i det norske markedet. Vi har vårt eget installatørteam, noe som sikrer riktig implementering og minimerer returer."
+      }
+    };
+
+    function switchLanguage(lang) {
+      document.querySelectorAll('[data-key]').forEach(elem => {
+        const key = elem.getAttribute('data-key');
+        if (translations[lang] && translations[lang][key]) {
+          elem.textContent = translations[lang][key];
+        }
+      });
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
